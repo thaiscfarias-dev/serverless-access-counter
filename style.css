@@ -226,12 +226,12 @@ body {
 .strawberry-container p {
   font-size: 3em;
   letter-spacing: 20px;
-  font-weight: 300;
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.15));
+  font-weight: 400;
+  color: #f1f5f9;
+  -webkit-text-fill-color: #f1f5f9;
+  text-shadow:
+    0 0 10px rgba(105, 214, 229, 0.28),
+    0 4px 18px rgba(255, 255, 255, 0.18);
 }
 
 .coming-soon {
