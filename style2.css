@@ -1,0 +1,601 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap");
+
+:root {
+  --main-font: "Open Sans", sans-serif;
+  --pale: #e2e8f0;
+  --muted: #94a3b8;
+  --bg-deep: #06080d;
+  --cyan: #69d6e5;
+  --mint: #91e6c7;
+  --pink: #f18bbd;
+  --cyan-glow: rgba(105, 214, 229, 0.4);
+  --mint-glow: rgba(145, 230, 199, 0.4);
+  --pink-glow: rgba(241, 139, 189, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ==================================
+   CONFIGURAÇÕES GERAIS
+================================== */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--pale);
+  font-family: var(--main-font);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding-bottom: 64px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(105, 214, 229, 0.12) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 15% 65%,
+      rgba(145, 230, 199, 0.06) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(241, 139, 189, 0.08) 0%,
+      transparent 45%
+    ),
+    linear-gradient(180deg, #0b0f19 0%, var(--bg-deep) 100%);
+}
+
+/* Grade espacial e halo orbital sutis no fundo */
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 35%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.canvas::after {
+  content: "";
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  width: 780px;
+  height: 780px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(105, 214, 229, 0.08);
+  box-shadow:
+    inset 0 0 80px rgba(105, 214, 229, 0.04),
+    0 0 120px rgba(241, 139, 189, 0.05);
+  pointer-events: none;
+}
+
+/* ==================================
+   CAMPO DE ESTRELAS
+================================== */
+
+.star {
+  position: absolute;
+  opacity: 1;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a5f3fc;
+  box-shadow: 0 0 8px rgba(105, 214, 229, 0.9);
+  pointer-events: none;
+}
+
+/* ==================================
+   ESTRELA CADENTE
+================================== */
+
+.streak {
+  width: 10px;
+  height: 160px;
+  position: absolute;
+  top: 100px;
+  left: 100px;
+  border-radius: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(105, 214, 229, 0.85) 30%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: 0 0 32px rgba(105, 214, 229, 0.9);
+  transform: rotate(-135deg);
+  pointer-events: none;
+}
+
+/* ==================================
+   LOGO COSMIC
+================================== */
+
+.cosmic-container {
+  position: relative;
+  z-index: 2;
+  width: 97px;
+  height: 97px;
+  margin: 68px auto 0;
+  transform-origin: center top;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.75));
+}
+
+.cosmic-container > div {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.c-green {
+  width: 80px;
+  height: 97px;
+  left: -230px;
+  z-index: 6;
+  background-image: url("https://assets.codepen.io/54887/c-green.png");
+}
+
+.o-orange {
+  width: 97px;
+  height: 97px;
+  left: -140px;
+  z-index: 5;
+  background-image: url("https://assets.codepen.io/54887/o-orange.png");
+}
+
+.s-pink {
+  width: 87px;
+  height: 97px;
+  left: -40px;
+  z-index: 4;
+  background-image: url("https://assets.codepen.io/54887/s-pink.png");
+}
+
+.m-mint {
+  width: 130px;
+  height: 97px;
+  left: 30px;
+  z-index: 3;
+  background-image: url("https://assets.codepen.io/54887/m-mint.png");
+}
+
+.i-orange {
+  width: 32px;
+  height: 97px;
+  left: 170px;
+  z-index: 2;
+  background-image: url("https://assets.codepen.io/54887/i-orange.png");
+}
+
+.c-red {
+  width: 80px;
+  height: 97px;
+  left: 210px;
+  z-index: 1;
+  background-image: url("https://assets.codepen.io/54887/c-red.png");
+}
+
+/* ==================================
+   STRAWBERRY & COMING SOON
+================================== */
+
+.strawberry-container,
+.coming-soon {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.strawberry-container p,
+.coming-soon p {
+  margin: 0;
+  padding: 0;
+  font-family: var(--main-font);
+  text-align: center;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.strawberry-container p {
+  font-size: 3em;
+  letter-spacing: 20px;
+  font-weight: 300;
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.15));
+}
+
+.coming-soon {
+  margin-top: 10px;
+}
+
+.coming-soon p {
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 22px 6px 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--cyan);
+  font-size: 1.15em;
+  letter-spacing: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================================
+   PAINEL DE ESTATÍSTICAS (TELEMETRIA)
+================================== */
+
+.stats-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  margin: 54px auto 0;
+  padding: 0 20px;
+  opacity: 0;
+}
+
+.stats-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+/* Indicador pulsante ao vivo */
+.stats-heading::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  animation: pulseLive 2s infinite ease-in-out;
+}
+
+@keyframes pulseLive {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 152px;
+  padding: 24px 14px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 34px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Barra luminosa superior em cada card */
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  opacity: 0.85;
+  transition:
+    left 0.35s ease,
+    right 0.35s ease;
+}
+
+.stat-card:nth-child(1)::before {
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.stat-card:nth-child(2)::before {
+  background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+
+.stat-card:nth-child(3)::before {
+  background: var(--pink);
+  box-shadow: 0 0 12px var(--pink);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-card:hover::before {
+  left: 8%;
+  right: 8%;
+}
+
+.stat-card:nth-child(1):hover {
+  border-color: rgba(105, 214, 229, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(105, 214, 229, 0.25),
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(105, 214, 229, 0.16);
+}
+
+.stat-card:nth-child(2):hover {
+  border-color: rgba(145, 230, 199, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(145, 230, 199, 0.25),
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(145, 230, 199, 0.16);
+}
+
+.stat-card:nth-child(3):hover {
+  border-color: rgba(241, 139, 189, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(241, 139, 189, 0.25),
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(241, 139, 189, 0.16);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 20px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.stat-card:nth-child(1) .stat-icon {
+  color: var(--cyan);
+  filter: drop-shadow(0 0 8px var(--cyan-glow));
+}
+
+.stat-card:nth-child(2) .stat-icon {
+  color: var(--mint);
+  filter: drop-shadow(0 0 8px var(--mint-glow));
+}
+
+.stat-card:nth-child(3) .stat-icon {
+  color: var(--pink);
+  filter: drop-shadow(0 0 8px var(--pink-glow));
+}
+
+.stat-number {
+  color: #ffffff;
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.25);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ==================================
+   RESPONSIVIDADE: TABLETS
+================================== */
+
+@media (max-width: 900px) {
+  .cosmic-container {
+    transform: scale(0.85);
+    margin-bottom: -10px;
+  }
+
+  .strawberry-container p {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: clamp(6px, 2vw, 20px);
+  }
+
+  .coming-soon p {
+    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+    letter-spacing: clamp(5px, 1.5vw, 10px);
+  }
+
+  .stats-section {
+    max-width: 680px;
+  }
+}
+
+/* ==================================
+   RESPONSIVIDADE: CELULARES
+================================== */
+
+@media (max-width: 600px) {
+  .cosmic-container {
+    transform: scale(0.62);
+    margin-top: 44px;
+    margin-bottom: -28px;
+  }
+
+  .strawberry-container p {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+    letter-spacing: clamp(4px, 2vw, 8px);
+  }
+
+  .coming-soon p {
+    font-size: 0.82rem;
+    letter-spacing: 5px;
+    padding: 5px 14px 5px 19px;
+  }
+
+  .stats-section {
+    margin: 36px auto 0;
+    padding: 0 16px;
+  }
+
+  .stats-heading {
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    margin-bottom: 16px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .stat-card {
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 14px 18px;
+    text-align: left;
+  }
+
+  .stat-card::before {
+    top: 20%;
+    bottom: 20%;
+    left: 0;
+    right: auto;
+    width: 3px;
+    height: auto;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .stat-card:hover::before {
+    top: 10%;
+    bottom: 10%;
+    left: 0;
+    right: auto;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    margin-bottom: 0;
+    margin-right: 12px;
+  }
+
+  .stat-number {
+    order: 3;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .stat-label {
+    order: 2;
+    flex: 1;
+    margin-top: 0;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+}
+
+/* ==================================
+   CELULARES PEQUENOS
+================================== */
+
+@media (max-width: 360px) {
+  .cosmic-container {
+    transform: scale(0.52);
+    margin-bottom: -36px;
+  }
+
+  .stat-card {
+    padding: 12px 14px;
+  }
+
+  .stat-number {
+    font-size: 19px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+}
+
+/* ==================================
+   CELULARES NA HORIZONTAL
+================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .cosmic-container {
+    transform: scale(0.55);
+    margin-top: 15px;
+    margin-bottom: -32px;
+  }
+
+  .stats-section {
+    margin-top: 22px;
+  }
+}
