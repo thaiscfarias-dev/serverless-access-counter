@@ -2,7 +2,7 @@
 // CONFIGURAÇÃO DA API AWS
 // ==========================================
 
-const API_URL = "https://1arosj4ea4.execute-api.us-west-2.amazonaws.com";
+const API_URL = "https://dznuqn3lt7ecy.cloudfront.net";
 const COUNTER_URL = `${API_URL}/contador-de-acesso`;
 
 // ==========================================
@@ -196,11 +196,6 @@ function formatNumber(value) {
 // Registra o acesso e consulta as estatísticas
 
 async function loadAccessCounter() {
-  if (!API_URL || API_URL === "COLE_AQUI_O_INVOKE_URL_DA_SUA_API") {
-    console.warn("API Gateway ainda não configurada.");
-    return;
-  }
-
   try {
     const visitorId = getVisitorId();
 
