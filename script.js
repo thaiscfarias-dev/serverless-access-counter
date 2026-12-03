@@ -2,8 +2,8 @@
 // CONFIGURAÇÃO DA API AWS
 // ==========================================
 
-// Preencher quando o API Gateway estiver pronto.
-const API_URL = "";
+const API_URL = "https://1arosj4ea4.execute-api.us-west-2.amazonaws.com";
+const COUNTER_URL = `${API_URL}/contador-de-acesso`;
 
 // ==========================================
 // ELEMENTOS DA PÁGINA
@@ -165,14 +165,8 @@ function createStarField() {
 // CONTADOR DE ACESSOS
 // ==========================================
 
-// ==========================================
-// CONTADOR DE ACESSOS
-// ==========================================
-
-// URL da API Gateway
-// const API_URL = "";
-
 // Identificador persistente do navegador
+
 function getVisitorId() {
   const cookieName = "cosmic_visitor_id";
 
@@ -194,13 +188,15 @@ function getVisitorId() {
 }
 
 // Formata os números
+
 function formatNumber(value) {
   return Number(value).toLocaleString("pt-BR");
 }
 
-// Consulta e registra o acesso
+// Registra o acesso e consulta as estatísticas
+
 async function loadAccessCounter() {
-  if (!API_URL) {
+  if (!API_URL || API_URL === "COLE_AQUI_O_INVOKE_URL_DA_SUA_API") {
     console.warn("API Gateway ainda não configurada.");
     return;
   }
@@ -208,7 +204,8 @@ async function loadAccessCounter() {
   try {
     const visitorId = getVisitorId();
 
-    const response = await fetch(API_URL, {
+    // 1. Registrar o acesso
+    const postResponse = await fetch(COUNTER_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -219,11 +216,23 @@ async function loadAccessCounter() {
       cache: "no-store",
     });
 
-    if (!response.ok) {
-      throw new Error("Erro ao consultar contador");
+    if (!postResponse.ok) {
+      throw new Error("Erro ao registrar acesso.");
     }
 
-    const data = await response.json();
+    // 2. Consultar as estatísticas
+    const getResponse = await fetch(COUNTER_URL, {
+      method: "GET",
+      cache: "no-store",
+    });
+
+    if (!getResponse.ok) {
+      throw new Error("Erro ao consultar contador.");
+    }
+
+    const data = await getResponse.json();
+
+    // 3. Atualizar os indicadores na página
 
     document.getElementById("total-visits").textContent = formatNumber(
       data.totalVisits,
