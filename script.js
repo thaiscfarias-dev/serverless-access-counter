@@ -187,6 +187,25 @@ function getVisitorId() {
   return visitorId;
 }
 
+// Consulta cidade, estado e país do visitante
+
+async function getLocationData() {
+  try {
+    const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
+    if (!res.ok) {
+      return { city: "Unknown", region: "Unknown", country: "Unknown" };
+    }
+    const geo = await res.json();
+    return {
+      city: geo.city || "Unknown",
+      region: geo.region || "Unknown",
+      country: geo.country_name || "Unknown",
+    };
+  } catch {
+    return { city: "Unknown", region: "Unknown", country: "Unknown" };
+  }
+}
+
 // Formata os números
 
 function formatNumber(value) {
@@ -198,6 +217,7 @@ function formatNumber(value) {
 async function loadAccessCounter() {
   try {
     const visitorId = getVisitorId();
+    const locationData = await getLocationData();
 
     // 1. Registrar o acesso
     const postResponse = await fetch(COUNTER_URL, {
@@ -207,6 +227,9 @@ async function loadAccessCounter() {
       },
       body: JSON.stringify({
         visitorId: visitorId,
+        city: locationData.city,
+        region: locationData.region,
+        country: locationData.country,
       }),
       cache: "no-store",
     });
